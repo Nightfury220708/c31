@@ -1,14 +1,15 @@
 class BaseClass{
-    constructor(x, y, width, height, angle) {
-        var options = {
+    constructor(x, y, width, height, physicsOptions) {
+        var defaultOptions = {
             'restitution':0.8,
             'friction':1.0,
             'density':1.0
-        }
+        };
+        var options = Object.assign({}, defaultOptions, physicsOptions || {});
         this.body = Bodies.rectangle(x, y, width, height, options);
         this.width = width;
         this.height = height;
-        this.image = loadImage("sprites/base.png");
+        this.image = null;
         World.add(world, this.body);
       }
       display(){
@@ -17,7 +18,9 @@ class BaseClass{
         translate(this.body.position.x, this.body.position.y);
         rotate(angle);
         imageMode(CENTER);
-        image(this.image, 0, 0, this.width, this.height);
+        if(this.image){
+          image(this.image, 0, 0, this.width, this.height);
+        }
         pop();
       }
 }
