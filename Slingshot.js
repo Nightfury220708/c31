@@ -1,23 +1,49 @@
 class SlingShot{
     constructor(bodyA, pointB){
+        if (!bodyA) {
+            console.error("SlingShot: bodyA is required");
+        }
+        if (!pointB || typeof pointB.x !== 'number' || typeof pointB.y !== 'number') {
+            console.error("SlingShot: pointB must be an object with numeric x and y");
+        }
         var options = {
             bodyA: bodyA,
             pointB: pointB,
             stiffness: 0.04,
             length: 10
         }
-        this.sling1 = loadImage('sprites/sling1.png');
-        this.sling2 = loadImage('sprites/sling2.png');
-        this.sling3 = loadImage('sprites/sling3.png');
-        this.pointB = pointB
+        this.sling1 = loadImage('sprites/sling1.png', function() {},
+            function(err) {
+                console.error("Failed to load image: sprites/sling1.png", err);
+            }
+        );
+        this.sling2 = loadImage('sprites/sling2.png', function() {},
+            function(err) {
+                console.error("Failed to load image: sprites/sling2.png", err);
+            }
+        );
+        this.sling3 = loadImage('sprites/sling3.png', function() {},
+            function(err) {
+                console.error("Failed to load image: sprites/sling3.png", err);
+            }
+        );
+        this.pointB = pointB;
         this.sling = Constraint.create(options);
         World.add(world, this.sling);
     }
     attach(body){
+        if (!body) {
+            console.error("SlingShot.attach: body is required");
+            return;
+        }
         this.sling.bodyA = body;
     }
     
     fly(){
+        if (!this.sling.bodyA) {
+            console.warn("SlingShot.fly: no body attached, ignoring");
+            return;
+        }
         this.sling.bodyA = null;
     }
 

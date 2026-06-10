@@ -4,14 +4,20 @@ const Bodies = Matter.Bodies;
 const Constraint = Matter.Constraint;
 
 var engine, world;
-var box1, pig1,pig3;
-var backgroundImg,platform;
+var ground, box1, box2, box3, box4, box5;
+var pig1, pig3;
+var log1, log3, log4, log5;
+var backgroundImg, platform;
 var bird, slingshot;
 
 var gameState = "onSling";
 
 function preload() {
-    backgroundImg = loadImage("sprites/bg.png");
+    backgroundImg = loadImage("sprites/bg.png", function() {},
+        function(err) {
+            console.error("Failed to load background image: sprites/bg.png", err);
+        }
+    );
 }
 
 function setup(){
@@ -70,15 +76,19 @@ function draw(){
 }
 
 function mouseDragged(){
-    if (gameState!=="launched"){
-        Matter.Body.setPosition(bird.body, {x: mouseX , y: mouseY});
+    if (gameState !== "launched"){
+        var clampedX = constrain(mouseX, 100, 300);
+        var clampedY = constrain(mouseY, 0, height);
+        Matter.Body.setPosition(bird.body, {x: clampedX , y: clampedY});
     }
 }
 
 
 function mouseReleased(){
-    slingshot.fly();
-    gameState = "launched";
+    if (gameState !== "launched") {
+        slingshot.fly();
+        gameState = "launched";
+    }
 }
 
 function keyPressed(){

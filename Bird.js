@@ -1,15 +1,20 @@
 class Bird extends BaseClass {
   constructor(x,y){
     super(x,y,50,50);
-    this.image = loadImage("sprites/bird.png");
-    this.smokeImage = loadImage("sprites/smoke.png");
+    this.image = loadImage("sprites/bird.png", function() {},
+        function(err) {
+            console.error("Failed to load image: sprites/bird.png", err);
+        }
+    );
+    this.smokeImage = loadImage("sprites/smoke.png", function() {},
+        function(err) {
+            console.error("Failed to load image: sprites/smoke.png", err);
+        }
+    );
     this.trajectory =[];
   }
 
   display() {
-    //this.body.position.x = mouseX;
-    //this.body.position.y = mouseY;
-
     super.display();
 
     if(this.body.velocity.x > 10 && this.body.position.x > 200){
