@@ -71,7 +71,9 @@ function draw(){
 
 function mouseDragged(){
     if (gameState!=="launched"){
-        Matter.Body.setPosition(bird.body, {x: mouseX , y: mouseY});
+        var clampedX = constrain(mouseX, 0, width);
+        var clampedY = constrain(mouseY, 0, height);
+        Matter.Body.setPosition(bird.body, {x: clampedX, y: clampedY});
     }
 }
 
