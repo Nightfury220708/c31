@@ -1,0 +1,36 @@
+{
+  "name": "c31",
+  "version": "1.0.0",
+  "description": "",
+  "main": "BaseClass.js",
+  "scripts": {
+    "test": "jest --coverage",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "jest": {
+    "testMatch": ["**/tests/**/*.test.js"],
+    "setupFiles": ["./tests/setup.js"],
+    "transform": {
+      "^.+\\.js$": "./tests/gameTransform.js"
+    },
+    "transformIgnorePatterns": [
+      "node_modules/",
+      "tests/"
+    ],
+    "collectCoverageFrom": [
+      "BaseClass.js",
+      "Ground.js",
+      "Box.js",
+      "Pig.js",
+      "Log.js",
+      "Bird.js",
+      "Slingshot.js"
+    ]
+  },
+  "devDependencies": {
+    "jest": "^30.4.2"
+  }
+}
